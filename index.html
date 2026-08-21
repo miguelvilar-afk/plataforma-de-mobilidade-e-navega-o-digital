@@ -115,14 +115,46 @@
         </div>
       </div>
 
-      <div class="map-layout">
-        <div id="map" class="map-box" role="application"
-             aria-label="Mapa interativo com locais demonstrativos de acessibilidade"></div>
+      <div class="map-toolbar" aria-label="Ferramentas do mapa">
+        <div class="map-result-count" aria-live="polite">
+          <span aria-hidden="true">📍</span>
+          <strong id="visibleCount">0</strong>
+          <span>lugares visíveis</span>
+        </div>
+        <div class="map-toolbar-actions">
+          <button id="fitResults" class="btn btn-soft" type="button">◎ Ver todos</button>
+          <button id="resetWorld" class="btn btn-soft" type="button">🌍 Ver mundo</button>
+          <button id="expandMap" class="btn btn-soft" type="button" aria-pressed="false">⛶ Ampliar mapa</button>
+        </div>
+      </div>
 
-        <div id="placeListPanel" class="place-list-panel" aria-label="Lista acessível de lugares">
-          <h3>Lugares encontrados</h3>
-          <p class="sr-only" id="resultsSummary" aria-live="polite"></p>
-          <div id="placeList"></div>
+      <div id="mapStage" class="map-stage">
+        <div class="map-layout">
+          <div class="map-canvas-wrap">
+            <div id="map" class="map-box" role="application"
+                 aria-label="Mapa interativo com locais demonstrativos de acessibilidade"></div>
+
+            <div class="map-floating-legend" aria-label="Legenda do mapa">
+              <strong>Legenda</strong>
+              <span><b class="legend-dot score-high">A</b> Muitos recursos</span>
+              <span><b class="legend-dot score-mid">A</b> Alguns recursos</span>
+              <span><b class="legend-dot score-low">A</b> Poucos recursos</span>
+            </div>
+
+            <div id="distanceCard" class="map-distance-card" hidden aria-live="polite"></div>
+          </div>
+
+          <div id="placeListPanel" class="place-list-panel" aria-label="Lista acessível de lugares">
+            <div class="place-list-head">
+              <div>
+                <p class="eyebrow">Resultados</p>
+                <h3>Lugares encontrados</h3>
+              </div>
+              <span class="list-hint">Selecione para destacar no mapa</span>
+            </div>
+            <p class="sr-only" id="resultsSummary" aria-live="polite"></p>
+            <div id="placeList"></div>
+          </div>
         </div>
       </div>
     </section>

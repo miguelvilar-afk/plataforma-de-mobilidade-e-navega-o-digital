@@ -122,6 +122,15 @@
     service: "Serviços"
   };
 
+  const categoryIcons = {
+    transport: "🚇",
+    health: "🏥",
+    food: "🍽️",
+    education: "🏫",
+    culture: "🏛️",
+    service: "🏢"
+  };
+
   const savedContributions = JSON.parse(localStorage.getItem("acessomapaContributions") || "[]");
   const places = [...samplePlaces, ...savedContributions];
 
@@ -136,6 +145,12 @@
   let mapVisible = true;
   let voiceRecognition = null;
   let voiceEnabled = false;
+  let selectedPlaceId = null;
+  let selectedMarker = null;
+  let userLocation = null;
+  let userLocationLayer = null;
+  let distanceLine = null;
+  const markerById = new Map();
 
   const el = (id) => document.getElementById(id);
 
@@ -143,6 +158,85 @@
     return String(value).replace(/[&<>"']/g, char => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
     }[char]));
+  }
+
+  function accessibilityScore(place) {
+    return Object.values(place.features).filter(Boolean).length;
+  }
+
+  function scoreClass(score) {
+    if (score >= 7) return "score-high";
+    if (score >= 4) return "score-mid";
+    return "score-low";
+  }
+
+  function scoreLabel(score) {
+    if (score >= 7) return "Muitos recursos";
+    if (score >= 4) return "Alguns recursos";
+    return "Poucos recursos";
+  }
+
+  function markerIcon(place, isSelected = false) {
+    const score = accessibilityScore(place);
+    const icon = categoryIcons[place.category] || "📍";
+    return L.divIcon({
+      className: `a11y-marker ${scoreClass(score)}${isSelected ? " is-selected" : ""}`,
+      html: `<span class="marker-inner" aria-hidden="true">${icon}</span><span class="marker-count" aria-hidden="true">${score}</span>`,
+      iconSize: [42, 42],
+      iconAnchor: [21, 38],
+      popupAnchor: [0, -38]
+    });
+  }
+
+  function distanceKm(a, b) {
+    const R = 6371;
+    const dLat = (b.lat - a.lat) * Math.PI / 180;
+    const dLng = (b.lng - a.lng) * Math.PI / 180;
+    const lat1 = a.lat * Math.PI / 180;
+    const lat2 = b.lat * Math.PI / 180;
+    const x = Math.sin(dLat / 2) ** 2 + Math.sin(dLng / 2) ** 2 * Math.cos(lat1) * Math.cos(lat2);
+    return 2 * R * Math.asin(Math.sqrt(x));
+  }
+
+  function updateDistance(place) {
+    const card = el("distanceCard");
+    if (!userLocation || !place) {
+      card.hidden = true;
+      if (distanceLine) {
+        map.removeLayer(distanceLine);
+        distanceLine = null;
+      }
+      return;
+    }
+
+    const target = { lat: place.lat, lng: place.lng };
+    const km = distanceKm(userLocation, target);
+    const text = km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(km < 10 ? 1 : 0)} km`;
+    card.innerHTML = `<strong>📏 ${text} em linha reta</strong><span>Da sua localização até ${escapeHtml(place.name)}. Não representa uma rota de navegação.</span>`;
+    card.hidden = false;
+
+    if (distanceLine) map.removeLayer(distanceLine);
+    distanceLine = L.polyline([[userLocation.lat, userLocation.lng], [place.lat, place.lng]], {
+      color: "#155eef",
+      weight: 3,
+      dashArray: "8 8",
+      opacity: .7
+    }).addTo(map);
+  }
+
+  function fitVisibleResults() {
+    const filtered = visiblePlaces();
+    if (!filtered.length) return;
+    const bounds = L.latLngBounds(filtered.map(p => [p.lat, p.lng]));
+    map.fitBounds(bounds.pad(.24), { maxZoom: 12 });
+  }
+
+  function updateSelectedMarker() {
+    markerById.forEach((marker, id) => {
+      const place = places.find(item => item.id === id);
+      if (place) marker.setIcon(markerIcon(place, id === selectedPlaceId));
+    });
+    selectedMarker = selectedPlaceId ? markerById.get(selectedPlaceId) : null;
   }
 
   function getActiveNeeds() {
@@ -166,23 +260,32 @@
   function renderPlaces({ fit = false } = {}) {
     const filtered = visiblePlaces();
     markersLayer.clearLayers();
+    markerById.clear();
 
     const list = el("placeList");
     list.innerHTML = "";
+    el("visibleCount").textContent = String(filtered.length);
 
     filtered.forEach(place => {
+      const score = accessibilityScore(place);
       const marker = L.marker([place.lat, place.lng], {
         title: place.name,
-        alt: `Marcador de ${place.name}, ${place.city}`
+        alt: `Marcador de ${place.name}, ${place.city}. ${score} recursos de acessibilidade informados.`,
+        icon: markerIcon(place, place.id === selectedPlaceId),
+        riseOnHover: true
       });
 
-      const yesCount = Object.values(place.features).filter(Boolean).length;
       marker.bindPopup(`
-        <strong>${escapeHtml(place.name)}</strong><br>
-        ${escapeHtml(place.city)}<br>
-        ${yesCount} recursos de acessibilidade informados<br>
-        <button class="popup-details" data-id="${place.id}" type="button">Ver detalhes</button>
+        <strong class="map-popup-title">${escapeHtml(categoryIcons[place.category] || "📍")} ${escapeHtml(place.name)}</strong>
+        <span>${escapeHtml(place.city)}</span><br>
+        <span class="map-popup-score">♿ ${score}/10 · ${escapeHtml(scoreLabel(score))}</span><br>
+        <button class="popup-details map-popup-button" data-id="${place.id}" type="button">Ver acessibilidade</button>
       `);
+
+      marker.on("click", () => {
+        selectedPlaceId = place.id;
+        updateSelectedMarker();
+      });
 
       marker.on("popupopen", () => {
         setTimeout(() => {
@@ -193,9 +296,11 @@
       });
 
       marker.addTo(markersLayer);
+      markerById.set(place.id, marker);
 
       const article = document.createElement("article");
-      article.className = "place-card";
+      article.className = `place-card${place.id === selectedPlaceId ? " is-selected" : ""}`;
+      article.dataset.placeId = String(place.id);
       const badges = Object.entries(place.features)
         .filter(([, value]) => value)
         .slice(0, 4)
@@ -203,8 +308,14 @@
         .join("");
 
       article.innerHTML = `
-        <h4>${escapeHtml(place.name)}</h4>
-        <p>${escapeHtml(place.city)} · ${escapeHtml(categoryNames[place.category] || "Local")}</p>
+        <div class="place-card-top">
+          <div>
+            <h4>${escapeHtml(place.name)}</h4>
+            <p>${escapeHtml(place.city)} · ${escapeHtml(categoryNames[place.category] || "Local")}</p>
+          </div>
+          <span class="place-category-icon" aria-hidden="true">${categoryIcons[place.category] || "📍"}</span>
+        </div>
+        <span class="place-score"><span class="legend-dot ${scoreClass(score)}" aria-hidden="true">A</span>${score}/10 recursos · ${scoreLabel(score)}</span>
         <div class="badges">${badges}</div>
         <button class="btn btn-outline place-select" data-id="${place.id}" type="button">
           Ver acessibilidade
@@ -222,14 +333,20 @@
     if (!filtered.length) {
       list.innerHTML = `<p>Nenhum lugar corresponde aos filtros atuais.</p>`;
     } else if (fit) {
-      const bounds = L.latLngBounds(filtered.map(p => [p.lat, p.lng]));
-      map.fitBounds(bounds.pad(0.25), { maxZoom: 12 });
+      fitVisibleResults();
     }
   }
 
   function selectPlace(id) {
     const place = places.find(item => item.id === id);
     if (!place) return;
+
+    selectedPlaceId = id;
+    updateSelectedMarker();
+    document.querySelectorAll(".place-card").forEach(card => {
+      card.classList.toggle("is-selected", Number(card.dataset.placeId) === id);
+    });
+    updateDistance(place);
 
     const accessibility = Object.entries(featureLabels).map(([key, label]) => {
       const ok = Boolean(place.features[key]);
@@ -251,7 +368,12 @@
       <p><strong>Importante:</strong> confirme informações críticas diretamente com o local antes de uma viagem.</p>
     `;
 
-    map.setView([place.lat, place.lng], 15);
+    map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), 14), {
+      animate: !prefersReducedMotion(),
+      duration: .65
+    });
+    const marker = markerById.get(id);
+    if (marker) marker.openPopup();
     document.querySelector("#lugares").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }
 
@@ -497,12 +619,19 @@
     navigator.geolocation.getCurrentPosition(
       position => {
         const { latitude, longitude } = position.coords;
-        map.setView([latitude, longitude], 14);
-        L.circleMarker([latitude, longitude], {
-          radius: 9,
-          color: "#155eef",
-          fillOpacity: .75
-        }).addTo(map).bindPopup("Você está aproximadamente aqui.").openPopup();
+        userLocation = { lat: latitude, lng: longitude };
+        map.flyTo([latitude, longitude], 14, { animate: !prefersReducedMotion(), duration: .7 });
+        if (userLocationLayer) map.removeLayer(userLocationLayer);
+        userLocationLayer = L.circleMarker([latitude, longitude], {
+          radius: 10,
+          color: "#ffffff",
+          weight: 4,
+          fillColor: "#155eef",
+          fillOpacity: 1
+        }).addTo(map).bindPopup("📍 Sua localização aproximada").openPopup();
+        if (selectedPlaceId) {
+          updateDistance(places.find(item => item.id === selectedPlaceId));
+        }
         el("voiceStatus").textContent = "Localização aproximada encontrada.";
       },
       () => {
@@ -510,6 +639,21 @@
       },
       { enableHighAccuracy: false, timeout: 10000 }
     );
+  });
+
+  el("fitResults").addEventListener("click", fitVisibleResults);
+
+  el("resetWorld").addEventListener("click", () => {
+    map.flyTo([15, 0], 2, { animate: !prefersReducedMotion(), duration: .8 });
+  });
+
+  el("expandMap").addEventListener("click", () => {
+    const stage = el("mapStage");
+    const expanded = stage.classList.toggle("is-expanded");
+    document.body.classList.toggle("map-expanded", expanded);
+    el("expandMap").setAttribute("aria-pressed", String(expanded));
+    el("expandMap").textContent = expanded ? "✕ Fechar mapa ampliado" : "⛶ Ampliar mapa";
+    setTimeout(() => map.invalidateSize(), 80);
   });
 
   el("toggleMapList").addEventListener("click", () => {
@@ -580,6 +724,13 @@
   });
 
   document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && el("mapStage").classList.contains("is-expanded")) {
+      el("mapStage").classList.remove("is-expanded");
+      document.body.classList.remove("map-expanded");
+      el("expandMap").setAttribute("aria-pressed", "false");
+      el("expandMap").textContent = "⛶ Ampliar mapa";
+      setTimeout(() => map.invalidateSize(), 80);
+    }
     if (event.altKey && event.key.toLowerCase() === "a") {
       event.preventDefault();
       fillDialog(loadPreferences());

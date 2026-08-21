@@ -66,3 +66,15 @@ Para colocar o projeto em produção, conecte o front-end a:
 - Sistema de reputação/moderação.
 - Upload de fotos.
 - Atualizações em tempo real sobre elevadores, rampas e barreiras.
+
+
+## Mapa aprimorado
+
+- Marcadores visuais por categoria.
+- Indicador de quantidade de recursos de acessibilidade por lugar.
+- Destaque do local selecionado.
+- Botões para enquadrar resultados e voltar ao mapa mundial.
+- Modo de mapa ampliado.
+- Legenda acessível.
+- Distância em linha reta a partir da localização do usuário.
+- Lista sincronizada visualmente com o mapa.
