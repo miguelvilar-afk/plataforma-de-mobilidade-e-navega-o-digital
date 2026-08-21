@@ -6,7 +6,10 @@ Este projeto é um protótipo front-end pronto para publicar no GitHub Pages.
 
 ## Recursos
 
-- Mapa mundial com OpenStreetMap + Leaflet.
+- Mais de 50 destaques turísticos brasileiros já marcados.
+- Carregamento opcional de atrações públicas do OpenStreetMap conforme o usuário aproxima o mapa.
+
+- Mapa focado no Brasil com OpenStreetMap + Leaflet.
 - Pesquisa de lugares/cidades/categorias.
 - Filtros por recursos de acessibilidade.
 - Lista alternativa ao mapa para navegação por teclado e leitor de tela.
@@ -78,3 +81,8 @@ Para colocar o projeto em produção, conecte o front-end a:
 - Legenda acessível.
 - Distância em linha reta a partir da localização do usuário.
 - Lista sincronizada visualmente com o mapa.
+
+
+## Mapa do Brasil
+
+O mapa fica limitado ao território brasileiro. Os pontos fixos são atrações conhecidas do país. Acessibilidade não confirmada aparece como **Não informado**, e o sistema tenta aproveitar tags públicas do OpenStreetMap quando o usuário aproxima uma cidade.

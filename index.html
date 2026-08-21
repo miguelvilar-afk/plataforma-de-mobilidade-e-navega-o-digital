@@ -77,11 +77,12 @@
     <section id="mapa" class="map-section" aria-labelledby="mapTitle">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Mapa mundial</p>
+          <p class="eyebrow">Mapa do Brasil</p>
           <h2 id="mapTitle">Mapa de acessibilidade</h2>
           <p>
-            Os marcadores deste protótipo são demonstrativos. Em produção, conecte
-            o projeto a uma API/banco de dados com informações verificadas.
+            Explore pontos turísticos e lugares importantes do Brasil. Os destaques
+            nacionais aparecem imediatamente e, ao aproximar uma cidade, o mapa tenta
+            carregar mais atrações públicas da região.
           </p>
         </div>
         <button id="toggleMapList" class="btn btn-outline" type="button">
@@ -101,7 +102,8 @@
           <label><input type="checkbox" class="need-filter" value="quiet"> 🔇 Ambiente tranquilo</label>
           <label><input type="checkbox" class="need-filter" value="accessibleParking"> 🅿️ Vaga PCD</label>
           <label><input type="checkbox" class="need-filter" value="guideDog"> 🐕‍🦺 Cão-guia permitido</label>
-          <label><input type="checkbox" class="need-filter" value="visualAlerts"> 🔔 Alertas visuais</label>
+          <label><input type="checkbox" class="need-filter" value="visualAlerts"> 🔔 Recursos visuais</label>
+          <label><input type="checkbox" class="need-filter" value="hearingLoop"> 🦻 Loop de indução</label>
         </div>
 
         <div class="category-row" aria-label="Categorias de lugares">
@@ -112,6 +114,8 @@
           <button type="button" class="chip" data-category="education">🏫 Educação</button>
           <button type="button" class="chip" data-category="culture">🏛️ Cultura</button>
           <button type="button" class="chip" data-category="service">🏢 Serviços</button>
+          <button type="button" class="chip" data-category="tourism">📸 Pontos turísticos</button>
+          <button type="button" class="chip" data-category="nature">🌿 Natureza</button>
         </div>
       </div>
 
@@ -123,22 +127,25 @@
         </div>
         <div class="map-toolbar-actions">
           <button id="fitResults" class="btn btn-soft" type="button">◎ Ver todos</button>
-          <button id="resetWorld" class="btn btn-soft" type="button">🌍 Ver mundo</button>
+          <button id="resetWorld" class="btn btn-soft" type="button">🇧🇷 Ver Brasil</button>
           <button id="expandMap" class="btn btn-soft" type="button" aria-pressed="false">⛶ Ampliar mapa</button>
         </div>
       </div>
+
+      <p id="osmStatus" class="osm-status" aria-live="polite"></p>
 
       <div id="mapStage" class="map-stage">
         <div class="map-layout">
           <div class="map-canvas-wrap">
             <div id="map" class="map-box" role="application"
-                 aria-label="Mapa interativo com locais demonstrativos de acessibilidade"></div>
+                 aria-label="Mapa interativo do Brasil com pontos turísticos e informações de acessibilidade"></div>
 
             <div class="map-floating-legend" aria-label="Legenda do mapa">
               <strong>Legenda</strong>
               <span><b class="legend-dot score-high">A</b> Muitos recursos</span>
               <span><b class="legend-dot score-mid">A</b> Alguns recursos</span>
               <span><b class="legend-dot score-low">A</b> Poucos recursos</span>
+              <span><b class="legend-dot score-unknown">?</b> Não informado</span>
             </div>
 
             <div id="distanceCard" class="map-distance-card" hidden aria-live="polite"></div>

@@ -950,3 +950,27 @@ body.map-expanded {
     display: none;
   }
 }
+
+
+/* Brasil + dados turísticos */
+.osm-status {
+  margin: .7rem 0 1rem;
+  padding: .7rem .85rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.a11y-marker.score-unknown .marker-inner,
+.legend-dot.score-unknown {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.a11y-marker.score-unknown .marker-count {
+  background: var(--text);
+  color: var(--surface);
+}
+

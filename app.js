@@ -4,99 +4,938 @@
   const samplePlaces = [
     {
       id: 1,
-      name: "Estação Central Inclusiva — Exemplo",
-      city: "Brasília, Brasil",
-      lat: -15.793889,
-      lng: -47.882778,
-      category: "transport",
-      verified: "Comunidade",
-      updated: "dados demonstrativos",
+      name: "Cristo Redentor",
+      city: "Rio de Janeiro, RJ",
+      lat: -22.9519,
+      lng: -43.2105,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
       features: {
-        stepFree: true, elevator: true, accessibleToilet: true, tactile: true,
-        braille: false, signLanguage: false, quiet: false, accessibleParking: true,
-        guideDog: true, visualAlerts: true
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
       },
-      notes: "Exemplo fictício para demonstrar filtros e detalhes de acessibilidade."
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
     },
     {
       id: 2,
-      name: "Centro Cultural Acessível — Exemplo",
-      city: "Londres, Reino Unido",
-      lat: 51.5074,
-      lng: -0.1278,
-      category: "culture",
-      verified: "Comunidade",
-      updated: "dados demonstrativos",
+      name: "Pão de Açúcar",
+      city: "Rio de Janeiro, RJ",
+      lat: -22.9486,
+      lng: -43.1566,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
       features: {
-        stepFree: true, elevator: true, accessibleToilet: true, tactile: false,
-        braille: true, signLanguage: true, quiet: true, accessibleParking: false,
-        guideDog: true, visualAlerts: true
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
       },
-      notes: "Exemplo fictício. Em produção, os dados devem ser verificados."
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
     },
     {
       id: 3,
-      name: "Hospital Inclusivo — Exemplo",
-      city: "Nova York, Estados Unidos",
-      lat: 40.7128,
-      lng: -74.0060,
-      category: "health",
-      verified: "Estabelecimento",
-      updated: "dados demonstrativos",
+      name: "Praia de Copacabana",
+      city: "Rio de Janeiro, RJ",
+      lat: -22.9711,
+      lng: -43.1822,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
       features: {
-        stepFree: true, elevator: true, accessibleToilet: true, tactile: true,
-        braille: true, signLanguage: true, quiet: false, accessibleParking: true,
-        guideDog: true, visualAlerts: true
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
       },
-      notes: "Marcador demonstrativo para testar a experiência."
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
     },
     {
       id: 4,
-      name: "Universidade Inclusiva — Exemplo",
-      city: "Tóquio, Japão",
-      lat: 35.6762,
-      lng: 139.6503,
-      category: "education",
-      verified: "Comunidade",
-      updated: "dados demonstrativos",
+      name: "Estádio do Maracanã",
+      city: "Rio de Janeiro, RJ",
+      lat: -22.9122,
+      lng: -43.2302,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
       features: {
-        stepFree: true, elevator: true, accessibleToilet: true, tactile: true,
-        braille: true, signLanguage: false, quiet: true, accessibleParking: true,
-        guideDog: true, visualAlerts: true
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
       },
-      notes: "Exemplo fictício de instituição educacional acessível."
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
     },
     {
       id: 5,
-      name: "Restaurante Tranquilo — Exemplo",
-      city: "Lisboa, Portugal",
-      lat: 38.7223,
-      lng: -9.1393,
-      category: "food",
-      verified: "Comunidade",
-      updated: "dados demonstrativos",
+      name: "Museu do Amanhã",
+      city: "Rio de Janeiro, RJ",
+      lat: -22.8943,
+      lng: -43.1797,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
       features: {
-        stepFree: true, elevator: false, accessibleToilet: true, tactile: false,
-        braille: false, signLanguage: false, quiet: true, accessibleParking: false,
-        guideDog: true, visualAlerts: false
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
       },
-      notes: "Exemplo para mostrar filtro de ambiente tranquilo."
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
     },
     {
       id: 6,
-      name: "Centro de Serviços — Exemplo",
-      city: "Cidade do Cabo, África do Sul",
-      lat: -33.9249,
-      lng: 18.4241,
-      category: "service",
-      verified: "Comunidade",
-      updated: "dados demonstrativos",
+      name: "MASP",
+      city: "São Paulo, SP",
+      lat: -23.5614,
+      lng: -46.6559,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
       features: {
-        stepFree: true, elevator: true, accessibleToilet: true, tactile: false,
-        braille: false, signLanguage: true, quiet: true, accessibleParking: true,
-        guideDog: true, visualAlerts: true
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
       },
-      notes: "Exemplo fictício para demonstração global do mapa."
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 7,
+      name: "Parque Ibirapuera",
+      city: "São Paulo, SP",
+      lat: -23.5874,
+      lng: -46.6576,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 8,
+      name: "Museu do Futebol",
+      city: "São Paulo, SP",
+      lat: -23.5476,
+      lng: -46.6654,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 9,
+      name: "Mercado Municipal de São Paulo",
+      city: "São Paulo, SP",
+      lat: -23.5418,
+      lng: -46.6291,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 10,
+      name: "Cataratas do Iguaçu",
+      city: "Foz do Iguaçu, PR",
+      lat: -25.6953,
+      lng: -54.4367,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 11,
+      name: "Usina de Itaipu",
+      city: "Foz do Iguaçu, PR",
+      lat: -25.4086,
+      lng: -54.5882,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 12,
+      name: "Jardim Botânico de Curitiba",
+      city: "Curitiba, PR",
+      lat: -25.4429,
+      lng: -49.2392,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 13,
+      name: "Museu Oscar Niemeyer",
+      city: "Curitiba, PR",
+      lat: -25.4103,
+      lng: -49.2671,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 14,
+      name: "Pelourinho",
+      city: "Salvador, BA",
+      lat: -12.9714,
+      lng: -38.5108,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 15,
+      name: "Elevador Lacerda",
+      city: "Salvador, BA",
+      lat: -12.9741,
+      lng: -38.5134,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 16,
+      name: "Farol da Barra",
+      city: "Salvador, BA",
+      lat: -13.0102,
+      lng: -38.5326,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 17,
+      name: "Teatro Amazonas",
+      city: "Manaus, AM",
+      lat: -3.1303,
+      lng: -60.0234,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 18,
+      name: "Encontro das Águas",
+      city: "Manaus, AM",
+      lat: -3.1357,
+      lng: -59.9034,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 19,
+      name: "Congresso Nacional",
+      city: "Brasília, DF",
+      lat: -15.7997,
+      lng: -47.864,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 20,
+      name: "Catedral Metropolitana de Brasília",
+      city: "Brasília, DF",
+      lat: -15.7984,
+      lng: -47.8755,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 21,
+      name: "Praça dos Três Poderes",
+      city: "Brasília, DF",
+      lat: -15.8007,
+      lng: -47.8615,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 22,
+      name: "Rua Coberta",
+      city: "Gramado, RS",
+      lat: -29.3783,
+      lng: -50.8738,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 23,
+      name: "Catedral de Pedra",
+      city: "Canela, RS",
+      lat: -29.363,
+      lng: -50.8107,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 24,
+      name: "Usina do Gasômetro",
+      city: "Porto Alegre, RS",
+      lat: -30.0344,
+      lng: -51.2416,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 25,
+      name: "Beto Carrero World",
+      city: "Penha, SC",
+      lat: -26.8002,
+      lng: -48.6156,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 26,
+      name: "Parque Unipraias",
+      city: "Balneário Camboriú, SC",
+      lat: -27.0054,
+      lng: -48.6117,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 27,
+      name: "Mercado Público de Florianópolis",
+      city: "Florianópolis, SC",
+      lat: -27.5954,
+      lng: -48.5499,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 28,
+      name: "Centro Histórico de Ouro Preto",
+      city: "Ouro Preto, MG",
+      lat: -20.3856,
+      lng: -43.5035,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 29,
+      name: "Inhotim",
+      city: "Brumadinho, MG",
+      lat: -20.1246,
+      lng: -44.2198,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 30,
+      name: "Praça da Liberdade",
+      city: "Belo Horizonte, MG",
+      lat: -19.9325,
+      lng: -43.9387,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 31,
+      name: "Igreja São Francisco de Assis da Pampulha",
+      city: "Belo Horizonte, MG",
+      lat: -19.8581,
+      lng: -43.9785,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 32,
+      name: "Santuário Nacional de Aparecida",
+      city: "Aparecida, SP",
+      lat: -22.8492,
+      lng: -45.2339,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 33,
+      name: "Gruta do Lago Azul",
+      city: "Bonito, MS",
+      lat: -21.1436,
+      lng: -56.587,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 34,
+      name: "Parque das Nações Indígenas",
+      city: "Campo Grande, MS",
+      lat: -20.4509,
+      lng: -54.5717,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 35,
+      name: "Parque Nacional da Chapada dos Guimarães",
+      city: "Chapada dos Guimarães, MT",
+      lat: -15.46,
+      lng: -55.75,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 36,
+      name: "Baía do Sancho",
+      city: "Fernando de Noronha, PE",
+      lat: -3.8546,
+      lng: -32.4433,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 37,
+      name: "Marco Zero",
+      city: "Recife, PE",
+      lat: -8.0631,
+      lng: -34.8711,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 38,
+      name: "Instituto Ricardo Brennand",
+      city: "Recife, PE",
+      lat: -8.0663,
+      lng: -34.9646,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 39,
+      name: "Piscinas Naturais de Porto de Galinhas",
+      city: "Ipojuca, PE",
+      lat: -8.5065,
+      lng: -35.0051,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 40,
+      name: "Praia de Ponta Negra",
+      city: "Natal, RN",
+      lat: -5.8811,
+      lng: -35.1714,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 41,
+      name: "Dunas de Genipabu",
+      city: "Extremoz, RN",
+      lat: -5.7002,
+      lng: -35.1978,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 42,
+      name: "Orla de Atalaia",
+      city: "Aracaju, SE",
+      lat: -10.984,
+      lng: -37.039,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 43,
+      name: "Praia de Pajuçara",
+      city: "Maceió, AL",
+      lat: -9.666,
+      lng: -35.713,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 44,
+      name: "Praia de Tambaú",
+      city: "João Pessoa, PB",
+      lat: -7.1152,
+      lng: -34.8251,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 45,
+      name: "Centro Dragão do Mar de Arte e Cultura",
+      city: "Fortaleza, CE",
+      lat: -3.7226,
+      lng: -38.526,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 46,
+      name: "Jericoacoara",
+      city: "Jijoca de Jericoacoara, CE",
+      lat: -2.7975,
+      lng: -40.5148,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 47,
+      name: "Parque Nacional dos Lençóis Maranhenses",
+      city: "Barreirinhas, MA",
+      lat: -2.53,
+      lng: -43.12,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 48,
+      name: "Centro Histórico de São Luís",
+      city: "São Luís, MA",
+      lat: -2.5297,
+      lng: -44.3028,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 49,
+      name: "Estação das Docas",
+      city: "Belém, PA",
+      lat: -1.4507,
+      lng: -48.5044,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 50,
+      name: "Mercado Ver-o-Peso",
+      city: "Belém, PA",
+      lat: -1.4523,
+      lng: -48.5032,
+      category: "tourism",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 51,
+      name: "Alter do Chão",
+      city: "Santarém, PA",
+      lat: -2.504,
+      lng: -54.9545,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 52,
+      name: "Parque Nacional da Serra da Capivara",
+      city: "São Raimundo Nonato, PI",
+      lat: -8.84,
+      lng: -42.55,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 53,
+      name: "Parque Nacional da Chapada dos Veadeiros",
+      city: "Alto Paraíso de Goiás, GO",
+      lat: -14.14,
+      lng: -47.52,
+      category: "nature",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 54,
+      name: "Praça Cívica",
+      city: "Goiânia, GO",
+      lat: -16.6799,
+      lng: -49.255,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
+    },
+    {
+      id: 55,
+      name: "Convento da Penha",
+      city: "Vila Velha, ES",
+      lat: -20.329,
+      lng: -40.284,
+      category: "culture",
+      verified: "Destaque turístico",
+      updated: "Acessibilidade a confirmar",
+      features: {
+        stepFree: null, elevator: null, accessibleToilet: null, tactile: null,
+        braille: null, signLanguage: null, quiet: null, accessibleParking: null,
+        guideDog: null, visualAlerts: null, hearingLoop: null
+      },
+      notes: "Ponto turístico real no Brasil. Os recursos de acessibilidade ainda não foram confirmados neste marcador; ao aproximar o mapa, o AcessoMapa tenta carregar dados públicos do OpenStreetMap para locais da região.",
+      featured: true
     }
   ];
 
@@ -110,7 +949,8 @@
     quiet: "🔇 Ambiente tranquilo",
     accessibleParking: "🅿️ Vaga PCD",
     guideDog: "🐕‍🦺 Cão-guia",
-    visualAlerts: "🔔 Alertas visuais"
+    visualAlerts: "🔔 Recursos visuais",
+    hearingLoop: "🦻 Loop de indução"
   };
 
   const categoryNames = {
@@ -119,7 +959,9 @@
     food: "Alimentação",
     education: "Educação",
     culture: "Cultura",
-    service: "Serviços"
+    service: "Serviços",
+    tourism: "Ponto turístico",
+    nature: "Natureza"
   };
 
   const categoryIcons = {
@@ -128,13 +970,24 @@
     food: "🍽️",
     education: "🏫",
     culture: "🏛️",
-    service: "🏢"
+    service: "🏢",
+    tourism: "📸",
+    nature: "🌿"
   };
 
-  const savedContributions = JSON.parse(localStorage.getItem("acessomapaContributions") || "[]");
-  const places = [...samplePlaces, ...savedContributions];
+  const savedContributions = JSON.parse(localStorage.getItem("acessomapaContributions") || "[]")
+    .filter(place => place.lat >= -34 && place.lat <= 6 && place.lng >= -74 && place.lng <= -32);
+  let liveOsmPlaces = [];
+  let places = [...samplePlaces, ...savedContributions];
 
-  const map = L.map("map", { zoomControl: true }).setView([15, 0], 2);
+  const BRAZIL_BOUNDS = L.latLngBounds([[-34.2, -74.3], [5.5, -32.0]]);
+  const map = L.map("map", {
+    zoomControl: true,
+    minZoom: 3,
+    maxBounds: BRAZIL_BOUNDS.pad(0.08),
+    maxBoundsViscosity: 0.85
+  });
+  map.fitBounds(BRAZIL_BOUNDS, { padding: [12, 12] });
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -160,17 +1013,31 @@
     }[char]));
   }
 
-  function accessibilityScore(place) {
-    return Object.values(place.features).filter(Boolean).length;
+  function isAvailable(value) {
+    return value === true || value === "limited";
   }
 
-  function scoreClass(score) {
+  function accessibilityScore(place) {
+    return Object.values(place.features || {}).reduce((total, value) => {
+      if (value === true) return total + 1;
+      if (value === "limited") return total + 0.5;
+      return total;
+    }, 0);
+  }
+
+  function knownAccessibilityCount(place) {
+    return Object.values(place.features || {}).filter(value => value !== null && value !== undefined).length;
+  }
+
+  function scoreClass(score, known = 1) {
+    if (!known) return "score-unknown";
     if (score >= 7) return "score-high";
     if (score >= 4) return "score-mid";
     return "score-low";
   }
 
-  function scoreLabel(score) {
+  function scoreLabel(score, known = 1) {
+    if (!known) return "Acessibilidade não informada";
     if (score >= 7) return "Muitos recursos";
     if (score >= 4) return "Alguns recursos";
     return "Poucos recursos";
@@ -178,10 +1045,12 @@
 
   function markerIcon(place, isSelected = false) {
     const score = accessibilityScore(place);
+    const known = knownAccessibilityCount(place);
     const icon = categoryIcons[place.category] || "📍";
+    const countText = known ? String(Math.round(score * 10) / 10) : "?";
     return L.divIcon({
-      className: `a11y-marker ${scoreClass(score)}${isSelected ? " is-selected" : ""}`,
-      html: `<span class="marker-inner" aria-hidden="true">${icon}</span><span class="marker-count" aria-hidden="true">${score}</span>`,
+      className: `a11y-marker ${scoreClass(score, known)}${isSelected ? " is-selected" : ""}`,
+      html: `<span class="marker-inner" aria-hidden="true">${icon}</span><span class="marker-count" aria-hidden="true">${countText}</span>`,
       iconSize: [42, 42],
       iconAnchor: [21, 38],
       popupAnchor: [0, -38]
@@ -246,7 +1115,7 @@
   function matchesFilters(place) {
     const activeNeeds = getActiveNeeds();
     const categoryOk = selectedCategory === "all" || place.category === selectedCategory;
-    const needsOk = activeNeeds.every(key => Boolean(place.features[key]));
+    const needsOk = activeNeeds.every(key => isAvailable(place.features?.[key]));
     const query = el("searchInput").value.trim().toLowerCase();
     const text = `${place.name} ${place.city} ${categoryNames[place.category] || ""}`.toLowerCase();
     const searchOk = !query || text.includes(query);
@@ -268,9 +1137,10 @@
 
     filtered.forEach(place => {
       const score = accessibilityScore(place);
+      const known = knownAccessibilityCount(place);
       const marker = L.marker([place.lat, place.lng], {
         title: place.name,
-        alt: `Marcador de ${place.name}, ${place.city}. ${score} recursos de acessibilidade informados.`,
+        alt: `Marcador de ${place.name}, ${place.city}. ${known ? `${score} recursos de acessibilidade registrados` : "acessibilidade ainda não informada"}.`,
         icon: markerIcon(place, place.id === selectedPlaceId),
         riseOnHover: true
       });
@@ -278,7 +1148,7 @@
       marker.bindPopup(`
         <strong class="map-popup-title">${escapeHtml(categoryIcons[place.category] || "📍")} ${escapeHtml(place.name)}</strong>
         <span>${escapeHtml(place.city)}</span><br>
-        <span class="map-popup-score">♿ ${score}/10 · ${escapeHtml(scoreLabel(score))}</span><br>
+        <span class="map-popup-score">♿ ${known ? `${score}/${Object.keys(featureLabels).length}` : "Acessibilidade não informada"} · ${escapeHtml(scoreLabel(score, known))}</span><br>
         <button class="popup-details map-popup-button" data-id="${place.id}" type="button">Ver acessibilidade</button>
       `);
 
@@ -302,7 +1172,7 @@
       article.className = `place-card${place.id === selectedPlaceId ? " is-selected" : ""}`;
       article.dataset.placeId = String(place.id);
       const badges = Object.entries(place.features)
-        .filter(([, value]) => value)
+        .filter(([, value]) => isAvailable(value))
         .slice(0, 4)
         .map(([key]) => `<span class="badge">${featureLabels[key]}</span>`)
         .join("");
@@ -315,7 +1185,7 @@
           </div>
           <span class="place-category-icon" aria-hidden="true">${categoryIcons[place.category] || "📍"}</span>
         </div>
-        <span class="place-score"><span class="legend-dot ${scoreClass(score)}" aria-hidden="true">A</span>${score}/10 recursos · ${scoreLabel(score)}</span>
+        <span class="place-score"><span class="legend-dot ${scoreClass(score, known)}" aria-hidden="true">A</span>${known ? `${score}/${Object.keys(featureLabels).length} recursos · ${scoreLabel(score, known)}` : "Acessibilidade ainda não informada"}</span>
         <div class="badges">${badges}</div>
         <button class="btn btn-outline place-select" data-id="${place.id}" type="button">
           Ver acessibilidade
@@ -337,6 +1207,154 @@
     }
   }
 
+
+  function osmBoolean(value) {
+    if (value === "yes" || value === "designated") return true;
+    if (value === "limited") return "limited";
+    if (value === "no") return false;
+    return null;
+  }
+
+  function osmCategory(tags) {
+    if (["museum", "gallery"].includes(tags.tourism)) return "culture";
+    if (["viewpoint"].includes(tags.tourism)) return "nature";
+    if (["zoo", "aquarium", "theme_park", "attraction"].includes(tags.tourism)) return "tourism";
+    if (tags.historic) return "culture";
+    if (tags.leisure === "park" || tags.natural) return "nature";
+    return "tourism";
+  }
+
+  function osmFeatureSet(tags) {
+    const parkingDisabled = tags["capacity:disabled"] && Number(tags["capacity:disabled"]) > 0;
+    return {
+      stepFree: osmBoolean(tags.wheelchair),
+      elevator: osmBoolean(tags.elevator),
+      accessibleToilet: osmBoolean(tags["toilets:wheelchair"]),
+      tactile: osmBoolean(tags.tactile_paving),
+      braille: osmBoolean(tags.braille || tags["information:braille"]),
+      signLanguage: osmBoolean(tags.sign_language || tags["communication:sign_language"]),
+      quiet: null,
+      accessibleParking: parkingDisabled ? true : osmBoolean(tags["parking:disabled"]),
+      guideDog: osmBoolean(tags.guide_dogs || tags["access:guide_dogs"]),
+      visualAlerts: null,
+      hearingLoop: osmBoolean(tags.hearing_loop)
+    };
+  }
+
+  let osmLoadTimer = null;
+  let lastOsmQueryKey = "";
+  let osmAbortController = null;
+
+  async function loadOsmTourismForView() {
+    if (map.getZoom() < 10) {
+      el("osmStatus").textContent = "Aproxime o mapa para carregar mais pontos turísticos da região.";
+      return;
+    }
+
+    const bounds = map.getBounds();
+    const center = bounds.getCenter();
+    if (!BRAZIL_BOUNDS.contains(center)) return;
+
+    const south = Math.max(bounds.getSouth(), -34.2);
+    const west = Math.max(bounds.getWest(), -74.3);
+    const north = Math.min(bounds.getNorth(), 5.5);
+    const east = Math.min(bounds.getEast(), -32.0);
+
+    const latSpan = north - south;
+    const lngSpan = east - west;
+    if (latSpan * lngSpan > 2.5) {
+      el("osmStatus").textContent = "Aproxime um pouco mais para buscar atrações locais.";
+      return;
+    }
+
+    const queryKey = [south, west, north, east].map(v => v.toFixed(2)).join(",");
+    if (queryKey === lastOsmQueryKey) return;
+    lastOsmQueryKey = queryKey;
+
+    if (osmAbortController) osmAbortController.abort();
+    osmAbortController = new AbortController();
+
+    el("osmStatus").textContent = "Buscando pontos turísticos reais desta área…";
+
+    const q = `[out:json][timeout:18];
+      (
+        nwr["tourism"~"attraction|museum|gallery|viewpoint|zoo|theme_park|aquarium"](${south},${west},${north},${east});
+        nwr["historic"](${south},${west},${north},${east});
+        nwr["leisure"="park"]["name"](${south},${west},${north},${east});
+      );
+      out center tags 120;`;
+
+    const endpoints = [
+      "https://overpass-api.de/api/interpreter",
+      "https://overpass.kumi.systems/api/interpreter"
+    ];
+
+    let data = null;
+    for (const endpoint of endpoints) {
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: "data=" + encodeURIComponent(q),
+          signal: osmAbortController.signal
+        });
+        if (!response.ok) throw new Error("Falha Overpass");
+        data = await response.json();
+        break;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
+
+    if (!data) {
+      el("osmStatus").textContent = "Não foi possível carregar atrações adicionais agora. Os destaques do Brasil continuam disponíveis.";
+      return;
+    }
+
+    const parsed = data.elements
+      .map(item => {
+        const tags = item.tags || {};
+        const lat = item.lat ?? item.center?.lat;
+        const lng = item.lon ?? item.center?.lon;
+        const name = tags.name || tags["name:pt"];
+        if (!name || lat == null || lng == null) return null;
+
+        return {
+          id: 900000000 + Number(String(item.id).slice(-8)),
+          osmId: `${item.type}/${item.id}`,
+          name,
+          city: tags["addr:city"] || tags["addr:municipality"] || tags["addr:state"] || "Brasil",
+          lat,
+          lng,
+          category: osmCategory(tags),
+          verified: "Dados públicos do OpenStreetMap",
+          updated: "Consulte o local antes da visita",
+          features: osmFeatureSet(tags),
+          notes: "Informações de acessibilidade exibidas somente quando existem tags públicas no OpenStreetMap. 'Não informado' não significa que o recurso não existe.",
+          liveOsm: true
+        };
+      })
+      .filter(Boolean)
+      .filter((place, index, arr) =>
+        arr.findIndex(other =>
+          other.name.toLowerCase() === place.name.toLowerCase() &&
+          Math.abs(other.lat - place.lat) < 0.0005 &&
+          Math.abs(other.lng - place.lng) < 0.0005
+        ) === index
+      )
+      .slice(0, 100);
+
+    liveOsmPlaces = parsed;
+    places = [...samplePlaces, ...savedContributions, ...liveOsmPlaces];
+    renderPlaces();
+    el("osmStatus").textContent = `${parsed.length} atrações adicionais carregadas nesta área. Dê mais zoom ou mova o mapa para explorar.`;
+  }
+
+  function scheduleOsmLoad() {
+    clearTimeout(osmLoadTimer);
+    osmLoadTimer = setTimeout(loadOsmTourismForView, 650);
+  }
+
   function selectPlace(id) {
     const place = places.find(item => item.id === id);
     if (!place) return;
@@ -349,13 +1367,23 @@
     updateDistance(place);
 
     const accessibility = Object.entries(featureLabels).map(([key, label]) => {
-      const ok = Boolean(place.features[key]);
+      const value = place.features?.[key];
+      let text = "❔ Não informado";
+      let aria = "Não informado";
+      if (value === true) {
+        text = "✅ Sim";
+        aria = "Disponível";
+      } else if (value === "limited") {
+        text = "⚠️ Parcial";
+        aria = "Disponibilidade parcial";
+      } else if (value === false) {
+        text = "❌ Não";
+        aria = "Não disponível";
+      }
       return `
         <div class="access-item">
           <span>${label}</span>
-          <strong aria-label="${ok ? "Disponível" : "Não informado ou indisponível"}">
-            ${ok ? "✅ Sim" : "❌ Não"}
-          </strong>
+          <strong aria-label="${aria}">${text}</strong>
         </div>`;
     }).join("");
 
@@ -746,8 +1774,12 @@
     }
   });
 
+  map.on("moveend", scheduleOsmLoad);
+  map.on("zoomend", scheduleOsmLoad);
+
   applyPreferences(loadPreferences());
   renderPlaces();
+  el("osmStatus").textContent = "Aproxime o mapa em uma cidade brasileira para carregar ainda mais pontos turísticos reais.";
 
   // SVG filters inserted for color-vision modes.
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
