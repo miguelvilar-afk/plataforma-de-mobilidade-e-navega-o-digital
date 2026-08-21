@@ -1,0 +1,109 @@
+html.acessoweb-high-contrast,
+html.acessoweb-high-contrast body {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+html.acessoweb-high-contrast *:not(img):not(video):not(svg):not(canvas) {
+  background-color: #000 !important;
+  color: #fff !important;
+  border-color: #fff !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+html.acessoweb-high-contrast a,
+html.acessoweb-high-contrast button {
+  color: #ffeb3b !important;
+}
+
+html.acessoweb-dark,
+html.acessoweb-dark body {
+  background: #111827 !important;
+  color: #f9fafb !important;
+}
+
+html.acessoweb-dark *:not(img):not(video):not(svg):not(canvas) {
+  background-color: #111827 !important;
+  color: #f9fafb !important;
+  border-color: #6b7280 !important;
+}
+
+html.acessoweb-underline a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 3px !important;
+  text-underline-offset: 3px !important;
+}
+
+html.acessoweb-large-targets button,
+html.acessoweb-large-targets a,
+html.acessoweb-large-targets input,
+html.acessoweb-large-targets select,
+html.acessoweb-large-targets textarea,
+html.acessoweb-large-targets [role="button"] {
+  min-height: 48px !important;
+  min-width: 48px !important;
+}
+
+html.acessoweb-reduce-motion *,
+html.acessoweb-reduce-motion *::before,
+html.acessoweb-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.acessoweb-grayscale {
+  filter: grayscale(1) !important;
+}
+
+html.acessoweb-protanopia {
+  filter: url("#acessoweb-protanopia") !important;
+}
+
+html.acessoweb-deuteranopia {
+  filter: url("#acessoweb-deuteranopia") !important;
+}
+
+html.acessoweb-tritanopia {
+  filter: url("#acessoweb-tritanopia") !important;
+}
+
+html.acessoweb-focus-mode aside,
+html.acessoweb-focus-mode [role="complementary"],
+html.acessoweb-focus-mode .sidebar,
+html.acessoweb-focus-mode [class*="advert"],
+html.acessoweb-focus-mode [id*="advert"] {
+  opacity: .22 !important;
+}
+
+#acessoweb-reading-guide {
+  position: fixed !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 4px !important;
+  background: #ffbf47 !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+  display: none;
+}
+
+#acessoweb-toast {
+  position: fixed !important;
+  left: 16px !important;
+  bottom: 16px !important;
+  z-index: 2147483647 !important;
+  max-width: min(520px, calc(100vw - 32px)) !important;
+  padding: 12px 14px !important;
+  background: #111 !important;
+  color: #fff !important;
+  border: 3px solid #fff !important;
+  border-radius: 10px !important;
+  font: 16px/1.4 system-ui, sans-serif !important;
+}
+
+.acessoweb-focus-ring {
+  outline: 5px solid #ffbf47 !important;
+  outline-offset: 4px !important;
+}

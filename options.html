@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AcessoWeb — Configurações</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <a class="skip" href="#settings">Pular para configurações</a>
+
+    <header>
+      <p class="eyebrow">AcessoWeb</p>
+      <h1>Configure a internet do seu jeito</h1>
+      <p>
+        Estas preferências são aplicadas aos sites visitados. Nenhuma deficiência
+        precisa ser declarada: escolha apenas as adaptações que ajudam você.
+      </p>
+    </header>
+
+    <section id="settings" aria-labelledby="settingsTitle">
+      <h2 id="settingsTitle">Preferências</h2>
+
+      <div class="grid">
+        <label>
+          Tamanho do texto
+          <select id="fontScale">
+            <option value="100">100% — padrão</option>
+            <option value="115">115% — grande</option>
+            <option value="130">130% — muito grande</option>
+            <option value="150">150% — extra grande</option>
+          </select>
+        </label>
+
+        <label>
+          Visão de cores
+          <select id="colorVisionMode">
+            <option value="normal">Padrão</option>
+            <option value="protanopia">Protanopia</option>
+            <option value="deuteranopia">Deuteranopia</option>
+            <option value="tritanopia">Tritanopia</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="checks">
+        <label><input id="autoRead" type="checkbox"> Ler automaticamente novas páginas</label>
+        <label><input id="highContrast" type="checkbox"> Alto contraste</label>
+        <label><input id="darkMode" type="checkbox"> Modo escuro adaptado</label>
+        <label><input id="underlineLinks" type="checkbox"> Destacar e sublinhar links</label>
+        <label><input id="largeTargets" type="checkbox"> Aumentar áreas clicáveis</label>
+        <label><input id="reduceMotion" type="checkbox"> Reduzir animações e movimentos</label>
+        <label><input id="focusMode" type="checkbox"> Modo foco / reduzir distrações</label>
+        <label><input id="grayscale" type="checkbox"> Escala de cinza</label>
+        <label><input id="readingGuide" type="checkbox"> Guia de leitura na linha do cursor</label>
+        <label><input id="visualAlerts" type="checkbox"> Preferir alertas visuais gerados pela extensão</label>
+      </div>
+
+      <div class="actions">
+        <button id="save" type="button">Salvar configurações</button>
+        <button id="reset" class="secondary" type="button">Restaurar padrão</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="help" aria-labelledby="shortcutsTitle">
+      <h2 id="shortcutsTitle">Atalhos no site</h2>
+      <ul>
+        <li><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>: ler página</li>
+        <li><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>: parar leitura</li>
+        <li><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd>: próximo título</li>
+        <li><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd>: próximo link</li>
+        <li><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>: próximo botão</li>
+      </ul>
+    </section>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #f5f7fb;
+  --surface: #fff;
+  --text: #172033;
+  --muted: #5f6c80;
+  --border: #ccd5e4;
+  --primary: #155eef;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+main {
+  width: min(900px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3rem 0;
+}
+
+.skip {
+  position: absolute;
+  top: -80px;
+  left: 1rem;
+  padding: .7rem 1rem;
+  background: #000;
+  color: #fff;
+}
+
+.skip:focus { top: 1rem; }
+
+header,
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-size: .8rem;
+}
+
+h1 { margin-top: 0; }
+
+p { color: var(--muted); }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+label {
+  font-weight: 700;
+}
+
+select {
+  display: block;
+  width: 100%;
+  margin-top: .4rem;
+  padding: .75rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .65rem;
+  margin-top: 1rem;
+}
+
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .8rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.checks input {
+  width: 21px;
+  height: 21px;
+}
+
+.actions {
+  display: flex;
+  gap: .7rem;
+  margin-top: 1rem;
+}
+
+button {
+  min-height: 46px;
+  padding: .7rem 1rem;
+  border-radius: 10px;
+  border: 2px solid var(--primary);
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #fff;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 4px solid #ffbf47;
+  outline-offset: 2px;
+}
+
+kbd {
+  border: 1px solid var(--border);
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  padding: .1rem .3rem;
+  background: #f2f4f8;
+}
+
+@media (max-width: 650px) {
+  .grid,
+  .checks {
+    grid-template-columns: 1fr;
+  }
+  .actions {
+    flex-direction: column;
+  }
+}

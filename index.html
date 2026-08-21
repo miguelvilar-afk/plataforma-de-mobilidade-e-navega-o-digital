@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AcessoMapa — plataforma inclusiva para encontrar lugares e rotas com informações de acessibilidade.">
+  <title>AcessoMapa — Mobilidade e Navegação Inclusiva</title>
+
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <header class="topbar" role="banner">
+    <a class="brand" href="#inicio" aria-label="AcessoMapa, página inicial">
+      <span aria-hidden="true">🌍</span>
+      <span>AcessoMapa</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#mapa">Mapa</a>
+      <a href="#lugares">Lugares</a>
+      <a href="#comunidade">Comunidade</a>
+      <a href="#ajuda">Ajuda</a>
+    </nav>
+
+    <button id="openA11y" class="btn btn-outline" type="button" aria-haspopup="dialog">
+      ♿ Acessibilidade
+    </button>
+  </header>
+
+  <main id="conteudo">
+    <section id="inicio" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Mobilidade e navegação digital inclusiva</p>
+        <h1>Encontre lugares que funcionam para você.</h1>
+        <p>
+          Pesquise locais, filtre por necessidades de acessibilidade e consulte
+          informações detalhadas antes de sair de casa.
+        </p>
+
+        <form id="searchForm" class="search-box" role="search">
+          <label for="searchInput">Pesquisar lugar, categoria ou cidade</label>
+          <div class="search-row">
+            <input id="searchInput" type="search" autocomplete="off"
+                   placeholder="Ex.: hospital acessível, Londres, restaurante">
+            <button class="btn btn-primary" type="submit">🔎 Pesquisar</button>
+          </div>
+        </form>
+
+        <div class="quick-actions" aria-label="Ações rápidas">
+          <button id="locateMe" class="btn btn-soft" type="button">📍 Usar minha localização</button>
+          <button id="startReading" class="btn btn-soft" type="button">🔊 Ler página</button>
+          <button id="stopReading" class="btn btn-soft" type="button">⏹️ Parar leitura</button>
+          <button id="toggleVoice" class="btn btn-soft" type="button">🎙️ Comandos de voz</button>
+        </div>
+        <p id="voiceStatus" class="status-line" aria-live="polite">Comandos de voz desativados.</p>
+      </div>
+
+      <aside class="hero-panel" aria-labelledby="heroPanelTitle">
+        <h2 id="heroPanelTitle">Perfis rápidos</h2>
+        <p>Você pode combinar quantas opções quiser.</p>
+        <div class="profile-grid">
+          <button class="profile-button" data-profile="vision" type="button">🦯 Visão</button>
+          <button class="profile-button" data-profile="hearing" type="button">🦻 Audição</button>
+          <button class="profile-button" data-profile="mobility" type="button">♿ Mobilidade</button>
+          <button class="profile-button" data-profile="cognitive" type="button">🧠 Cognitivo</button>
+          <button class="profile-button" data-profile="color" type="button">🎨 Daltonismo</button>
+          <button class="profile-button" data-profile="motor" type="button">⌨️ Motora</button>
+        </div>
+      </aside>
+    </section>
+
+    <section id="mapa" class="map-section" aria-labelledby="mapTitle">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Mapa mundial</p>
+          <h2 id="mapTitle">Mapa de acessibilidade</h2>
+          <p>
+            Os marcadores deste protótipo são demonstrativos. Em produção, conecte
+            o projeto a uma API/banco de dados com informações verificadas.
+          </p>
+        </div>
+        <button id="toggleMapList" class="btn btn-outline" type="button">
+          📋 Alternar mapa/lista
+        </button>
+      </div>
+
+      <div class="filters" aria-labelledby="filtersTitle">
+        <h3 id="filtersTitle">Filtrar por necessidade</h3>
+        <div class="filter-grid">
+          <label><input type="checkbox" class="need-filter" value="stepFree"> ♿ Sem degraus</label>
+          <label><input type="checkbox" class="need-filter" value="elevator"> 🛗 Elevador</label>
+          <label><input type="checkbox" class="need-filter" value="accessibleToilet"> 🚻 Banheiro acessível</label>
+          <label><input type="checkbox" class="need-filter" value="tactile"> 🦯 Piso tátil</label>
+          <label><input type="checkbox" class="need-filter" value="braille"> 🔤 Braille</label>
+          <label><input type="checkbox" class="need-filter" value="signLanguage"> 🤟 Atendimento em Libras/sinais</label>
+          <label><input type="checkbox" class="need-filter" value="quiet"> 🔇 Ambiente tranquilo</label>
+          <label><input type="checkbox" class="need-filter" value="accessibleParking"> 🅿️ Vaga PCD</label>
+          <label><input type="checkbox" class="need-filter" value="guideDog"> 🐕‍🦺 Cão-guia permitido</label>
+          <label><input type="checkbox" class="need-filter" value="visualAlerts"> 🔔 Alertas visuais</label>
+        </div>
+
+        <div class="category-row" aria-label="Categorias de lugares">
+          <button type="button" class="chip active" data-category="all">Todos</button>
+          <button type="button" class="chip" data-category="transport">🚇 Transporte</button>
+          <button type="button" class="chip" data-category="health">🏥 Saúde</button>
+          <button type="button" class="chip" data-category="food">🍽️ Alimentação</button>
+          <button type="button" class="chip" data-category="education">🏫 Educação</button>
+          <button type="button" class="chip" data-category="culture">🏛️ Cultura</button>
+          <button type="button" class="chip" data-category="service">🏢 Serviços</button>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <div id="map" class="map-box" role="application"
+             aria-label="Mapa interativo com locais demonstrativos de acessibilidade"></div>
+
+        <div id="placeListPanel" class="place-list-panel" aria-label="Lista acessível de lugares">
+          <h3>Lugares encontrados</h3>
+          <p class="sr-only" id="resultsSummary" aria-live="polite"></p>
+          <div id="placeList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lugares" class="section-card" aria-labelledby="detailsTitle">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Detalhes transparentes</p>
+          <h2 id="detailsTitle">Não basta dizer “acessível”</h2>
+          <p>Mostramos quais recursos existem e quando a informação foi atualizada.</p>
+        </div>
+      </div>
+
+      <div id="selectedPlace" class="selected-place" aria-live="polite">
+        <p>Selecione um local no mapa ou na lista para ver os detalhes.</p>
+      </div>
+    </section>
+
+    <section id="comunidade" class="section-card" aria-labelledby="communityTitle">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Comunidade</p>
+          <h2 id="communityTitle">Adicionar ou reportar acessibilidade</h2>
+          <p>
+            Este protótipo salva contribuições somente neste navegador.
+            Para uso real, conecte a um banco de dados e moderação.
+          </p>
+        </div>
+      </div>
+
+      <form id="reportForm" class="report-form">
+        <div class="form-grid">
+          <div>
+            <label for="placeName">Nome do local</label>
+            <input id="placeName" name="placeName" required>
+          </div>
+
+          <div>
+            <label for="cityName">Cidade / país</label>
+            <input id="cityName" name="cityName" required>
+          </div>
+
+          <div>
+            <label for="reportType">Tipo de informação</label>
+            <select id="reportType" name="reportType">
+              <option>Nova informação de acessibilidade</option>
+              <option>Elevador fora de serviço</option>
+              <option>Rampa bloqueada</option>
+              <option>Banheiro acessível indisponível</option>
+              <option>Informação incorreta</option>
+              <option>Outro</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="verification">Como você verificou?</label>
+            <select id="verification" name="verification">
+              <option>Visitei o local</option>
+              <option>Informação do estabelecimento</option>
+              <option>Outro usuário informou</option>
+              <option>Não tenho certeza</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Recursos encontrados</legend>
+          <div class="filter-grid">
+            <label><input type="checkbox" name="features" value="Sem degraus"> ♿ Sem degraus</label>
+            <label><input type="checkbox" name="features" value="Elevador"> 🛗 Elevador</label>
+            <label><input type="checkbox" name="features" value="Banheiro acessível"> 🚻 Banheiro acessível</label>
+            <label><input type="checkbox" name="features" value="Piso tátil"> 🦯 Piso tátil</label>
+            <label><input type="checkbox" name="features" value="Braille"> 🔤 Braille</label>
+            <label><input type="checkbox" name="features" value="Atendimento em língua de sinais"> 🤟 Língua de sinais</label>
+            <label><input type="checkbox" name="features" value="Ambiente tranquilo"> 🔇 Ambiente tranquilo</label>
+            <label><input type="checkbox" name="features" value="Vaga PCD"> 🅿️ Vaga PCD</label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="notes">Observações</label>
+          <textarea id="notes" name="notes" rows="4"
+                    placeholder="Ex.: entrada lateral sem degraus, elevador pequeno, piso tátil até a recepção..."></textarea>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Enviar contribuição</button>
+        <p id="reportStatus" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="ajuda" class="section-card" aria-labelledby="helpTitle">
+      <p class="eyebrow">Inclusão</p>
+      <h2 id="helpTitle">Pilares do AcessoMapa</h2>
+      <div class="pillar-grid">
+        <article>
+          <h3>Perceptível</h3>
+          <p>Conteúdo com texto, leitura em voz alta, contraste e alternativas visuais.</p>
+        </article>
+        <article>
+          <h3>Operável</h3>
+          <p>Navegação por teclado, voz, botões grandes e menor dependência de mouse.</p>
+        </article>
+        <article>
+          <h3>Compreensível</h3>
+          <p>Linguagem simples, modo de foco, instruções claras e interface previsível.</p>
+        </article>
+        <article>
+          <h3>Robusto</h3>
+          <p>HTML semântico e compatibilidade com tecnologias assistivas modernas.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      AcessoMapa — protótipo educacional. Base cartográfica © OpenStreetMap contributors.
+    </p>
+  </footer>
+
+  <dialog id="a11yDialog" aria-labelledby="a11yTitle">
+    <form method="dialog" class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Preferências pessoais</p>
+          <h2 id="a11yTitle">Central de acessibilidade</h2>
+          <p>Escolha apenas o que melhora sua experiência. Nenhuma condição precisa ser informada.</p>
+        </div>
+        <button class="icon-button" value="cancel" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="settings-grid">
+        <label>
+          Tamanho do texto
+          <select id="fontSizeSetting">
+            <option value="100">Padrão</option>
+            <option value="115">Grande</option>
+            <option value="130">Muito grande</option>
+          </select>
+        </label>
+
+        <label>
+          Contraste
+          <select id="contrastSetting">
+            <option value="normal">Padrão</option>
+            <option value="high">Alto contraste</option>
+            <option value="dark">Escuro</option>
+          </select>
+        </label>
+
+        <label>
+          Visão de cores
+          <select id="colorSetting">
+            <option value="normal">Padrão</option>
+            <option value="protanopia">Protanopia</option>
+            <option value="deuteranopia">Deuteranopia</option>
+            <option value="tritanopia">Tritanopia</option>
+            <option value="grayscale">Escala de cinza</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="toggle-list">
+        <label><input id="reduceMotionSetting" type="checkbox"> Reduzir animações e movimento</label>
+        <label><input id="focusModeSetting" type="checkbox"> Modo de foco / menos distrações</label>
+        <label><input id="underlineLinksSetting" type="checkbox"> Sublinhado forte em links</label>
+        <label><input id="largeTargetsSetting" type="checkbox"> Botões e áreas clicáveis maiores</label>
+        <label><input id="autoReadSetting" type="checkbox"> Ler automaticamente após minha próxima interação</label>
+      </div>
+
+      <div class="dialog-actions">
+        <button id="resetA11y" class="btn btn-outline" type="button">Restaurar padrão</button>
+        <button id="saveA11y" class="btn btn-primary" value="default" type="button">Salvar preferências</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

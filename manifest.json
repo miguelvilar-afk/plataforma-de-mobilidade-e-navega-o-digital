@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "AcessoWeb — Adaptação Inclusiva",
+  "version": "1.0.0",
+  "description": "Ferramentas de leitura, navegação, contraste, foco e adaptação visual para tornar sites mais confortáveis para diferentes necessidades.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "AcessoWeb",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
